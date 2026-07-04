@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>Coram Deo - Devocional</title>
+    <style>
+        :root {
+            --bg-color: #fbfaf7;
+            --text-main: #2c2520;
+            --accent: #8c2d19;
+            --box-bg: #f2ede4;
+            --border-color: #dcd5cc;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Fixo */
+        header {
+            background-color: #1a2e40;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-btn:active { background-color: rgba(255,255,255,0.2); }
+
+        /* Container Principal */
+        .container {
+            padding: 20px 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Títulos e Conteúdo */
+        .day-title {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .day-subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #5c534c;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .scripture-box {
+            background-color: var(--box-bg);
+            border-left: 4px solid #1a2e40;
+            padding: 15px;
+            font-style: italic;
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .scripture-ref {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        h3 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: #1a2e40;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        .content-text {
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .hymn-box {
+            text-align: center;
+            font-style: italic;
+            background-color: #eae6df;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        /* Interatividade - Formulários */
+        .interactive-section {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        label {
+            display: block;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+            background-color: #faf9f7;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1a2e40;
+            background-color: #fff;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f0e6;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            color: #2d5a27;
+        }
+
+        .checkbox-container input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .save-btn {
+            width: 100%;
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn:active { background-color: #6a2213; }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-family: var(--font-sans);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="nav-btn" onclick="changeDay(-1)">&#8592; Ant</button>
+        <h1>Dia <span id="display-day">1</span></h1>
+        <button class="nav-btn" onclick="changeDay(1)">Próx &#8594;</button>
+    </header>
+
+    <div class="container">
+        <h1 class="day-title" id="title">Título do Dia</h1>
+        <p class="day-subtitle" id="subtitle">Subtítulo Teológico</p>
+
+        <h3>1. Leitura da Palavra</h3>
+        <div class="scripture-box">
+            <p id="verse-text">"Texto Bíblico"</p>
+            <span class="scripture-ref" id="verse-ref">Referência</span>
+        </div>
+
+        <h3>2. Estudo e Exegese</h3>
+        <div class="content-text" id="study-text">Texto do estudo...</div>
+
+        <h3>3. Reflexão e Aplicação</h3>
+        <div class="content-text" id="reflection-text">Texto da aplicação...</div>
+
+        <h3>4. Louvor Sugerido</h3>
+        <div class="hymn-box" id="hymn-text">Hino...</div>
+
+        <div class="interactive-section">
+            <h3 style="margin-top: 0; border: none; text-align: center;">O Meu Diário Espiritual</h3>
+            
+            <label for="notes">Minhas Anotações</label>
+            <textarea id="notes" placeholder="O que Deus falou ao seu coração hoje?"></textarea>
+
+            <label for="prayer">Minha Oração</label>
+            <textarea id="prayer" placeholder="Escreva a sua oração sincera a Deus..."></textarea>
+
+            <label for="doubts">Dúvidas e Dificuldades</label>
+            <textarea id="doubts" placeholder="Conceitos que não entendi ou áreas onde estou a lutar..."></textarea>
+
+            <label for="deepen">Para Aprofundar</label>
+            <textarea id="deepen" placeholder="Tópicos teológicos ou textos para estudar mais tarde..."></textarea>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="completed">
+                <label for="completed" style="margin:0; color: inherit;">Devocional Concluído</label>
+            </div>
+
+            <button class="save-btn" onclick="saveData()">Guardar Diário</button>
+        </div>
+    </div>
+
+    <div id="toast">Alterações Guardadas!</div>
+
+    <script>
+        // Banco de Dados dos Devocionais (Você pode expandir isso até 365)
+        const devotionals = {
+            1: {
+                title: "A Soberania que Acalma", subtitle: "O Refúgio na Angústia",
+                verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. Portanto não temeremos, ainda que a terra se mude...", ref: "Salmo 46:1-2",
+                study: "O Salmo 46 é o hino clássico da confiança na Providência Divina. O salmista utiliza a linguagem da catástrofe cósmica para descrever o pior cenário possível. Na teologia reformada, a doutrina da Providência nos ensina que Deus não apenas criou o mundo, mas o governa ativamente. Deus não é um espectador passivo das nossas crises; Ele é a própria estrutura de segurança.",
+                reflection: "Qual montanha da sua vida parece estar a desmoronar hoje? Pode ser uma crise na igreja, uma aflição financeira ou um diagnóstico médico. O medo surge quando olhamos para a instabilidade da terra; a paz retorna quando olhamos para a imutabilidade de Deus. A sua aplicação hoje é transferir o peso da sua ansiedade para os ombros de Deus.",
+                hymn: "\"Castelo forte é nosso Deus / Espada e bom escudo...\"<br>(Martinho Lutero)"
+            },
+            2: {
+                title: "O Fim da Condenação", subtitle: "A Paz da Justificação",
+                verse: "Portanto, agora nenhuma condenação há para os que estão em Cristo Jesus, que não andam segundo a carne, mas segundo o Espírito.", ref: "Romanos 8:1",
+                study: "Após expor a terrível guerra contra o pecado no capítulo 7, Paulo inaugura o capítulo 8 com um veredito forense (jurídico). A palavra grega para condenação (katakrima) refere-se à sentença punitiva do juiz. A palavra 'nenhuma' (oudeis) é absoluta: não resta sequer uma gota da ira de Deus para aqueles que estão 'em Cristo'. A base da nossa paz não é a nossa performance, mas a nossa posição.",
+                reflection: "A ansiedade de desempenho é o grande inimigo da piedade. Muitas vezes, acordamos a tentar provar a Deus que somos dignos do Seu amor. Pare de viver como um réu em liberdade condicional. O Supremo Tribunal do Universo já bateu o martelo. Você está perdoado. Esta certeza não é uma licença para pecar, mas o combustível da santidade.",
+                hymn: "\"Maravilhosa graça, maior que o meu pecar...\"<br>(Haldor Lillenas)"
+            },
+            3: {
+                title: "A Segurança das Ovelhas", subtitle: "A Perseverança dos Santos",
+                verse: "As minhas ovelhas ouvem a minha voz, e eu conheço-as, e elas me seguem; E dou-lhes a vida eterna, e nunca hão de perecer, e ninguém as arrebatará da minha mão.", ref: "João 10:27-28",
+                study: "Aqui repousa a doutrina da Perseverança dos Santos. Jesus estabelece uma cadeia de graça inquebrável. O verbo 'perecer' no grego está acompanhado de uma dupla negativa, o que significa 'jamais, de modo algum'. O motivo pelo qual a ovelha não se perde definitivamente não é porque ela tem garras fortes, mas porque o aperto da mão do Pastor é onipotente.",
+                reflection: "Em dias de fraqueza espiritual, quando o seu pecado o assombra, lembre-se: você não é o seu próprio Salvador. Ovelhas são propensas a se desviar, mas o Bom Pastor não perde nenhuma daquelas que o Pai Lhe deu. O seu destino eterno repousa nas mãos que foram perfuradas pelos pregos no Calvário.",
+                hymn: "\"Sou feliz com Jesus... Meu pecado levou na cruz!\"<br>(H.G. Spafford)"
+            },
+            // Adicionei até o 7 no objeto para manter o exemplo enxuto, mas você pode seguir esta mesma estrutura
+            4: { title: "O Fogo que Purifica", subtitle: "A Pedagogia do Sofrimento", verse: "E não somente isto, mas também nos gloriamos nas tribulações...", ref: "Romanos 5:3", study: "A teologia reformada recusa-se a varrer o sofrimento para debaixo do tapete. Deus não permite a dor de forma acidental; ela é a fornalha da Santificação.", reflection: "Deus está a forjar a imagem de Cristo em si. A aflição expõe os nossos ídolos e mostra-nos que Cristo é suficiente.", hymn: "\"Firme nas promessas do meu Salvador...\"" },
+            5: { title: "O Destino Final", subtitle: "A Visão Beatífica", verse: "Sabemos que, quando ele se manifestar, seremos semelhantes a ele; porque assim como é o veremos.", ref: "1 João 3:2", study: "O clímax da nossa salvação não é a ausência de dor, mas a capacidade de ver a Deus.", reflection: "A esperança escatológica é o maior incentivo para a santificação hoje. Não se contente com poços quebrados.", hymn: "\"Face a face O verei...\"" },
+            6: { title: "O Pastor da Suficiência", subtitle: "A Providência no Cotidiano", verse: "O SENHOR é o meu pastor; nada me faltará.", ref: "Salmo 23:1", study: "A afirmação 'nada me faltará' não é uma garantia de luxo material, mas uma declaração teológica de contentamento absoluto sob o governo de Deus.", reflection: "Olhe para a sua agenda hoje sabendo que a mão onipotente que governa a história apascenta a sua vida nos mínimos detalhes.", hymn: "\"O Senhor é o meu Pastor...\"" },
+            7: { title: "A Riqueza da Misericórdia", subtitle: "O Monergismo da Vida", verse: "Mas Deus, que é riquíssimo em misericórdia... nos vivificou juntamente com Cristo.", ref: "Efésios 2:4-5", study: "A salvação não é um prêmio concedido àqueles que demonstraram sinais de melhora espiritual; é a ressurreição espiritual de cadáveres morais.", reflection: "A lembrança da nossa regeneração deve esmagar todo o orgulho espiritual. A sua presença diante de Deus é fruto do Seu soberano 'Mas Deus'.", hymn: "\"Foi a graça que me salvou...\"" }
+        };
+
+        let currentDay = 1;
+
+        function loadDay(day) {
+            // Se o dia não existir no banco, mostrar mensagem genérica
+            const dev = devotionals[day] || {
+                title: "Dia em Construção", subtitle: "Aguardando conteúdo...",
+                verse: "...", ref: "...", study: "Adicione o texto no código para o Dia " + day,
+                reflection: "...", hymn: "..."
+            };
+
+            document.getElementById('display-day').innerText = day;
+            document.getElementById('title').innerText = dev.title;
+            document.getElementById('subtitle').innerText = dev.subtitle;
+            document.getElementById('verse-text').innerText = dev.verse;
+            document.getElementById('verse-ref').innerText = dev.ref;
+            document.getElementById('study-text').innerHTML = dev.study;
+            document.getElementById('reflection-text').innerHTML = dev.reflection;
+            document.getElementById('hymn-text').innerHTML = dev.hymn;
+
+            loadUserData(day);
+            window.scrollTo(0, 0);
+        }
+
+        function changeDay(step) {
+            let newDay = currentDay + step;
+            if (newDay >= 1 && newDay <= 365) {
+                saveData(); // Auto-save ao mudar de página
+                currentDay = newDay;
+                loadDay(currentDay);
+            }
+        }
+
+        function saveData() {
+            const data = {
+                notes: document.getElementById('notes').value,
+                prayer: document.getElementById('prayer').value,
+                doubts: document.getElementById('doubts').value,
+                deepen: document.getElementById('deepen').value,
+                completed: document.getElementById('completed').checked
+            };
+            localStorage.setItem('coram_deo_day_' + currentDay, JSON.stringify(data));
+            showToast();
+        }
+
+        function loadUserData(day) {
+            const savedData = localStorage.getItem('coram_deo_day_' + day);
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                document.getElementById('notes').value = data.notes || "";
+                document.getElementById('prayer').value = data.prayer || "";
+                document.getElementById('doubts').value = data.doubts || "";
+                document.getElementById('deepen').value = data.deepen || "";
+                document.getElementById('completed').checked = data.completed || false;
+            } else {
+                // Limpar campos se não houver dados
+                document.getElementById('notes').value = "";
+                document.getElementById('prayer').value = "";
+                document.getElementById('doubts').value = "";
+                document.getElementById('deepen').value = "";
+                document.getElementById('completed').checked = false;
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Iniciar App
+        window.onload = function() {
+            loadDay(currentDay);
+        };
+    </script>
+</body>
+</html>
