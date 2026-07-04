@@ -224,13 +224,26 @@
         @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
         @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
 
+        .header-center { text-align: center; }
+        .header-date {
+            margin: 2px 0 0 0;
+            font-size: 0.7rem;
+            font-family: var(--font-sans);
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.3px;
+            text-transform: capitalize;
+        }
+
     </style>
 </head>
 <body>
 
     <header>
         <button class="nav-btn" onclick="changeDay(-1)">&#8592; Ant</button>
-        <h1>Dia <span id="display-day">1</span></h1>
+        <div class="header-center">
+            <h1>Dia <span id="display-day">1</span></h1>
+            <p class="header-date" id="display-date"></p>
+        </div>
         <button class="nav-btn" onclick="changeDay(1)">Próx &#8594;</button>
     </header>
 
@@ -380,7 +393,33 @@
         }
 
         // Iniciar App
+        function getDateString() {
+            const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira',
+                          'Quinta-feira', 'Sexta-feira', 'Sábado'];
+            const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+                           'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const agora = new Date();
+            return `${dias[agora.getDay()]}, ${agora.getDate()} ${meses[agora.getMonth()]} ${agora.getFullYear()}`;
+        }
+
+        function findStartDay() {
+            let ultimoConcluido = 0;
+            for (let i = 1; i <= 365; i++) {
+                const salvo = localStorage.getItem('coram_deo_day_' + i);
+                if (salvo) {
+                    try {
+                        const dados = JSON.parse(salvo);
+                        if (dados.completed) ultimoConcluido = i;
+                    } catch(e) {}
+                }
+            }
+            const proximo = ultimoConcluido + 1;
+            return (proximo >= 1 && proximo <= 365) ? proximo : 1;
+        }
+
         window.onload = function() {
+            document.getElementById('display-date').innerText = getDateString();
+            currentDay = findStartDay();
             loadDay(currentDay);
         };
     </script>
